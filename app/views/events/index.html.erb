@@ -1,0 +1,5 @@
+<% @events.each do |event| %>
+    <%=event.name %>
+    <% end %>
+
+<%= button_to "create",new_event_path,method: :get%>
