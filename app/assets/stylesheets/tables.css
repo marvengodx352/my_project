@@ -1,0 +1,25 @@
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 20px;
+}
+
+table th,
+table td {
+  border: 1px solid #ddd;
+  padding: 10px 15px;
+  text-align: left;
+}
+
+table th {
+  background-color: #f4f4f4;
+  font-weight: bold;
+}
+
+/* Подсветка строки при наведении */
+table tbody tr:hover {
+  background-color: #f9f9f9;
+}
+.categories-table td {
+  vertical-align: middle;
+}

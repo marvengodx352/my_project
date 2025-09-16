@@ -1,5 +1,31 @@
-<% @events.each do |event| %>
-    <%=event.name %>
+<h1>Список событий</h1>
+<div class="search-container">
+  <%= form_with url: events_path, method: :get, local: true do %>
+    <%= text_field_tag :search, params[:search], placeholder: "Поиск событий...", class: "search-input" %>
+    <%= submit_tag "Найти", class: "search-button" %>
+  <% end %>
+</div>
+<table class="events-table">
+  <thead>
+    <tr>
+      <th>#</th>
+      <th>Название</th>
+      <th>Дата</th>
+      <th>Категория</th>
+    </tr>
+  </thead>
+  <tbody>
+    <% @events.each_with_index do |event, index| %>
+      <tr>
+        <td><%= index + 1 %></td>
+        <td><%= link_to event.name, event_path(event), class: "event-link" %></td>
+        <td><%= event.date.strftime("%d-%m-%Y") if event.date %></td>
+        <td><%= event.category.name if event.category %></td>
+      </tr>
     <% end %>
+  </tbody>
+</table>
 
-<%= button_to "create",new_event_path,method: :get%>
+<div class="actions">
+  <%= link_to "Добавить", new_event_path, class: "btn-primary" %>
+</div>

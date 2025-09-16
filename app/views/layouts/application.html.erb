@@ -22,9 +22,26 @@
     <%= javascript_importmap_tags %>
     <p class="notice"><%= notice %></p>
        <p class="alert"><%= alert %></p>
+       <nav class="navbar">
+  <div class="navbar-logo">
+    <%= link_to "MyProject", dashboard_show_path, class: "logo" %>
+  </div>
+
+  <ul class="navbar-links">
+    <li><%= link_to "Me", dashboard_show_path %></li>
+    <li><%= link_to "Events", events_path %></li>
+    <li><%= link_to "Categories", categories_path %></li>
+  </ul>
+
+  <div class="navbar-exit">
+    <%= button_to "Exit", destroy_user_session_path, method: :delete, class: "logout-btn" %>
+  </div>
+</nav>
   </head>
 
   <body>
     <%= yield %>
+
+    
   </body>
 </html>

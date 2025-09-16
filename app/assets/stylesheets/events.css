@@ -1,0 +1,20 @@
+h1 {
+  font-size: 22px;
+  margin-bottom: 20px;
+  color: #333;
+}
+
+/* Ссылки на события */
+.event-link {
+  color: #007bff;
+  text-decoration: none;
+}
+
+.event-link:hover {
+  text-decoration: underline;
+}
+
+/* Обертка для кнопки */
+.actions {
+  margin-top: 15px;
+}

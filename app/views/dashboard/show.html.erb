@@ -1,0 +1,6 @@
+<h2>Мои события</h2>
+<% if @events.any? %>
+  <%= "Today #{@events.count} events"%> 
+  <% else %>
+  <p>У вас пока нет событий</p>
+<% end %>

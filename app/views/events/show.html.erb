@@ -1,0 +1,20 @@
+
+<%= form_with(model: @event,data: { turbo: false})do |form|%>
+    <%= form.label :name %>
+    <%= form.text_field :name %>
+    <%= form.label :description %>
+    <%= form.text_field :description%>
+    <% end %>
+
+<h2>Погода</h2>
+<% if @weather_error %>
+  <p><%= @weather_error %></p>
+<% else %>
+  <p>Температура: <%= @temperature %> °C</p>
+  <p>Влажность: <%= @humidity %> %</p>
+  <p>Описание: <%= @description %></p>
+<% end %>
+<% if @event.editable? %>
+  <%= button_to "Edit", edit_event_path(@event),method: :get %>
+  <% end %>
+  <%= button_to"Delete",@event, method: :delete %>
